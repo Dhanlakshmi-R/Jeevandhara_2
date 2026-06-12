@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jeevandhara 2 — Smart Farming Platform</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1a7a4a;--green-light:#e8f5ee;--green-dark:#0f5233;
+  --amber:#e08c00;--amber-light:#fff8e6;
+  --text:#111;--muted:#555;--border:#e2e2e2;--bg:#fff;--surface:#f8f8f6;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--bg);min-height:100vh}
+ 
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:60px;border-bottom:1px solid var(--border);background:#fff;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+.logo-text{font-size:1.1rem;font-weight:700;letter-spacing:-.3px}
+.logo-sub{font-size:11px;color:var(--muted);margin-top:-2px}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:14px;cursor:pointer}
+.nav-links a:hover{color:var(--text)}
+.btn{display:inline-block;padding:8px 20px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:all .15s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-dark)}
+.btn-outline{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.btn-outline:hover{background:var(--green-light)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--green);color:var(--green)}
+ 
+/* PAGES */
+.page{display:none;min-height:calc(100vh - 60px)}
+.page.active{display:block}
+ 
+/* HOME */
+.hero{padding:80px 2rem 60px;max-width:720px;margin:0 auto;text-align:left}
+.hero-badge{display:inline-block;background:var(--green-light);color:var(--green);font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:20px;letter-spacing:.5px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:20px}
+.hero h1 span{color:var(--green)}
+.hero p{font-size:1.05rem;color:var(--muted);line-height:1.7;margin-bottom:32px;max-width:520px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.stats-row{display:flex;gap:40px;margin-top:60px;padding-top:40px;border-top:1px solid var(--border)}
+.stat-item{display:flex;flex-direction:column;gap:4px}
+.stat-num{font-size:1.8rem;font-weight:800;color:var(--green)}
+.stat-label{font-size:13px;color:var(--muted)}
+ 
+/* FEATURES */
+.features{padding:60px 2rem;background:var(--surface)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:960px;margin:0 auto}
+.section-label{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--green);text-transform:uppercase;text-align:center;margin-bottom:12px}
+.section-title{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;text-align:center;margin-bottom:40px;letter-spacing:-.5px}
+.feature-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s}
+.feature-card:hover{border-color:var(--green)}
+.feature-icon{width:40px;height:40px;border-radius:10px;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+.feature-card h3{font-size:15px;font-weight:700;margin-bottom:8px}
+.feature-card p{font-size:13px;color:var(--muted);line-height:1.6}
+ 
+/* AUTH */
+.auth-wrap{min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;padding:40px 1rem;background:var(--surface)}
+.auth-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:40px;width:100%;max-width:440px}
+.auth-title{font-size:1.6rem;font-weight:800;margin-bottom:6px;letter-spacing:-.5px}
+.auth-subtitle{font-size:14px;color:var(--muted);margin-bottom:28px}
+.role-selector{display:flex;gap:10px;margin-bottom:24px}
+.role-btn{flex:1;padding:12px 8px;border:1.5px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;text-align:center;font-size:13px;font-weight:600;color:var(--muted);transition:all .15s}
+.role-btn.active{border-color:var(--green);background:var(--green-light);color:var(--green)}
+.role-btn .role-icon{display:block;font-size:22px;margin-bottom:4px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--text)}
+.form-group input,.form-group select{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;outline:none;transition:border .15s;background:#fff}
+.form-group input:focus,.form-group select:focus{border-color:var(--green)}
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:13px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.social-btns{display:flex;flex-direction:column;gap:10px}
+.social-btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:11px;border:1.5px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;font-size:14px;font-weight:600;transition:border .15s}
+.social-btn:hover{border-color:var(--green)}
+.otp-row{display:flex;gap:8px}
+.otp-row input{flex:1}
+.otp-row button{padding:11px 14px;background:var(--green);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;white-space:nowrap}
+.auth-toggle{text-align:center;margin-top:20px;font-size:13px;color:var(--muted)}
+.auth-toggle span{color:var(--green);cursor:pointer;font-weight:600}
+.auth-mode-tabs{display:flex;gap:0;margin-bottom:24px;border:1.5px solid var(--border);border-radius:8px;overflow:hidden}
+.auth-mode-tab{flex:1;padding:10px;background:#fff;border:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);transition:all .15s}
+.auth-mode-tab.active{background:var(--green);color:#fff}
+ 
+/* DASHBOARD */
+.dash-layout{display:flex;min-height:calc(100vh - 60px)}
+.sidebar{width:220px;flex-shrink:0;border-right:1px solid var(--border);padding:24px 0;background:#fff}
+.sidebar-user{padding:0 16px 20px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.user-avatar{width:40px;height:40px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;margin-bottom:8px}
+.user-name{font-size:14px;font-weight:700}
+.user-role-badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:var(--green-light);color:var(--green);font-weight:600;margin-top:2px}
+.sidebar-nav{display:flex;flex-direction:column}
+.sidebar-link{padding:10px 16px;font-size:14px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:10px;border-left:3px solid transparent;transition:all .1s}
+.sidebar-link:hover{background:var(--surface);color:var(--text)}
+.sidebar-link.active{background:var(--green-light);color:var(--green);border-left-color:var(--green);font-weight:600}
+.dash-main{flex:1;padding:32px;background:var(--surface);overflow-y:auto}
+.dash-section{display:none}
+.dash-section.active{display:block}
+.dash-greeting{margin-bottom:28px}
+.dash-greeting h2{font-size:1.5rem;font-weight:800;letter-spacing:-.3px}
+.dash-greeting p{color:var(--muted);font-size:14px;margin-top:4px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:28px}
+.metric-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px}
+.metric-label{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.metric-val{font-size:1.6rem;font-weight:800;margin:6px 0 2px;color:var(--green)}
+.metric-sub{font-size:12px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:20px}
+.card-title{font-size:15px;font-weight:700;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:8px 12px;border-bottom:1px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid #f0f0f0;color:var(--text)}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-green{background:var(--green-light);color:var(--green)}
+.badge-amber{background:var(--amber-light);color:var(--amber)}
+.badge-gray{background:#f0f0f0;color:#666}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){
+  .form-row{grid-template-columns:1fr}
+  .dash-layout{flex-direction:column}
+  .sidebar{width:100%;border-right:none;border-bottom:1px solid var(--border)}
+  .stats-row{flex-wrap:wrap;gap:20px}
+}
+.add-form{display:flex;flex-direction:column;gap:14px}
+.weather-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.weather-card{background:var(--green-light);border-radius:10px;padding:14px;text-align:center}
+.weather-card .day{font-size:12px;color:var(--green);font-weight:700}
+.weather-card .temp{font-size:1.4rem;font-weight:800;color:var(--green-dark);margin:4px 0}
+.weather-card .cond{font-size:12px;color:var(--muted)}
+.price-list{display:flex;flex-direction:column;gap:1px}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.price-row:last-child{border-bottom:none}
+.price-name{font-size:14px;font-weight:600}
+.price-val{font-size:14px;font-weight:800;color:var(--green)}
+.price-change{font-size:12px;margin-left:8px}
+.up{color:#1a7a4a}.down{color:#c0392b}
+.alert-box{background:var(--amber-light);border:1px solid #f0c040;border-radius:8px;padding:14px;font-size:13px;color:#7a5a00;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start}
+.scheme-card{border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:12px;background:#fff}
+.scheme-card h4{font-size:14px;font-weight:700;margin-bottom:4px}
+.scheme-card p{font-size:13px;color:var(--muted)}
+.scheme-card .apply-btn{margin-top:10px;font-size:12px;padding:6px 14px}
+</style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🌾</div>
+    <div>
+      <div class="logo-text">Jeevandhara 2</div>
+      <div class="logo-sub">Smart Farming Platform</div>
+    </div>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('home')">Features</a>
+    <a class="btn btn-outline" onclick="showPage('login')">Login</a>
+    <a class="btn btn-primary" onclick="showPage('register')">Register</a>
+  </div>
+  <div class="nav-links" id="navAuth" style="display:none">
+    <span id="navUserName" style="font-size:14px;font-weight:600"></span>
+    <a onclick="logout()" class="btn btn-ghost">Logout</a>
+  </div>
+</nav>
+ 
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-badge">STEP 1 OF 4 — WELCOME</div>
+    <h1>Smart farming starts<br>with <span>Jeevandhara 2</span></h1>
+    <p>A one-stop platform for farmers, traders, and administrators — with real-time weather alerts, live crop pricing, tool rentals, and AI-driven market insights.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" style="padding:12px 28px;font-size:15px" onclick="showPage('register')">Get started free</button>
+      <button class="btn btn-outline" style="padding:12px 28px;font-size:15px" onclick="showPage('login')">Login to portal</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-num">12,400+</div><div class="stat-label">Registered farmers</div></div>
+      <div class="stat-item"><div class="stat-num">₹2.3Cr</div><div class="stat-label">Crops traded</div></div>
+      <div class="stat-item"><div class="stat-num">38</div><div class="stat-label">Districts covered</div></div>
+    </div>
+  </div>
+  <div class="features">
+    <div class="section-label">Core Features</div>
+    <div class="section-title">Everything a farmer needs</div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">🌦️</div><h3>Weather Alerts</h3><p>Daily, hourly, and weekly forecasts to help plan agricultural activities and avoid crop loss.</p></div>
+      <div class="feature-card"><div class="feature-icon">📈</div><h3>Live Crop Pricing</h3><p>Real-time market prices for all major crops. Know when to sell and maximize profit.</p></div>
+      <div class="feature-card"><div class="feature-icon">🔧</div><h3>Tool Rental System</h3><p>Rent agricultural equipment from other farmers. Reduce cost, improve efficiency.</p></div>
+      <div class="feature-card"><div class="feature-icon">🛒</div><h3>Marketplace</h3><p>Centralized platform for seeds, fertilizers, and farming essentials at competitive prices.</p></div>
+      <div class="feature-card"><div class="feature-icon">🤖</div><h3>AI Trader Matching</h3><p>AI-powered crop quality assessment and direct connection to the best buyers and traders.</p></div>
+      <div class="feature-card"><div class="feature-icon">🏛️</div><h3>Govt. Schemes</h3><p>Browse and apply for government agricultural subsidy schemes in one place.</p></div>
+    </div>
+  </div>
+</div>
+ 
+<!-- LOGIN PAGE -->
+<div class="page" id="page-login">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-title">Login to Jeevandhara 2</div>
+      <div class="auth-subtitle">Select your role and sign in to continue</div>
+ 
+      <div class="role-selector">
+        <div class="role-btn active" id="lrole-farmer" onclick="setLoginRole('farmer')"><span class="role-icon">👨‍🌾</span>Farmer</div>
+        <div class="role-btn" id="lrole-trader" onclick="setLoginRole('trader')"><span class="role-icon">🏪</span>Trader</div>
+        <div class="role-btn" id="lrole-admin" onclick="setLoginRole('admin')"><span class="role-icon">🛡️</span>Admin</div>
+      </div>
+ 
+      <div class="auth-mode-tabs">
+        <button class="auth-mode-tab active" id="tab-password" onclick="setLoginMode('password')">Password</button>
+        <button class="auth-mode-tab" id="tab-otp" onclick="setLoginMode('otp')">OTP</button>
+      </div>
+ 
+      <!-- Password mode -->
+      <div id="login-password-form">
+        <div class="form-group"><label>Email or Mobile Number</label><input type="text" id="l-email" placeholder="name@email.com or 9876543210"/></div>
+        <div class="form-group"><label>Password</label><input type="password" id="l-pass" placeholder="Enter your password"/></div>
+        <button class="btn btn-primary" style="width:100%;padding:13px;font-size:15px;margin-bottom:8px" onclick="doLogin()">Login →</button>
+        <div style="text-align:right;font-size:13px;color:var(--green);cursor:pointer;margin-bottom:4px">Forgot password?</div>
+      </div>
+ 
+      <!-- OTP mode -->
+      <div id="login-otp-form" style="display:none">
+        <div class="form-group"><label>Registered Mobile Number</label>
+          <div class="otp-row">
+            <input type="tel" id="l-mobile" placeholder="9876543210"/>
+            <button onclick="sendOTP()">Send OTP</button>
+          </div>
+        </div>
+        <div class="form-group" id="otp-input-wrap" style="display:none"><label>Enter OTP</label><input type="text" id="l-otp" placeholder="6-digit OTP"/></div>
+        <button class="btn btn-primary" id="otp-login-btn" style="width:100%;padding:13px;font-size:15px;display:none" onclick="doOTPLogin()">Verify & Login →</button>
+      </div>
+ 
+      <div class="divider">or continue with</div>
+      <div class="social-btns">
+        <div class="social-btn" onclick="googleLogin()"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" alt="Google"/> Continue with Google</div>
+      </div>
+ 
+      <div class="auth-toggle">Don't have an account? <span onclick="showPage('register')">Register here</span></div>
+    </div>
+  </div>
+</div>
+ 
+<!-- REGISTER PAGE -->
+<div class="page" id="page-register">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-title">Create your account</div>
+      <div class="auth-subtitle">Join Jeevandhara 2 — select your role to begin</div>
+ 
+      <div class="role-selector">
+        <div class="role-btn active" id="rrole-farmer" onclick="setRegRole('farmer')"><span class="role-icon">👨‍🌾</span>Farmer</div>
+        <div class="role-btn" id="rrole-trader" onclick="setRegRole('trader')"><span class="role-icon">🏪</span>Trader</div>
+        <div class="role-btn" id="rrole-admin" onclick="setRegRole('admin')"><span class="role-icon">🛡️</span>Admin</div>
+      </div>
+ 
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" id="r-fname" placeholder="Ramesh"/></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="r-lname" placeholder="Kumar"/></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" id="r-email" placeholder="ramesh@email.com"/></div>
+      <div class="form-group"><label>Mobile Number</label><input type="tel" id="r-mobile" placeholder="9876543210"/></div>
+ 
+      <!-- Farmer fields -->
+      <div id="farmer-fields">
+        <div class="form-group"><label>District / Taluk</label><input type="text" id="r-district" placeholder="e.g. Mysuru, Tumkur"/></div>
+        <div class="form-group"><label>Primary Crop</label>
+          <select id="r-crop">
+            <option>Select crop</option>
+            <option>Rice</option><option>Wheat</option><option>Tomato</option>
+            <option>Onion</option><option>Sugarcane</option><option>Cotton</option>
+            <option>Mango</option><option>Banana</option><option>Coconut</option>
+          </select>
+        </div>
+      </div>
+      <!-- Trader fields -->
+      <div id="trader-fields" style="display:none">
+        <div class="form-group"><label>Business Name</label><input type="text" id="r-biz" placeholder="e.g. Sri Lakshmi Traders"/></div>
+        <div class="form-group"><label>Trade License No.</label><input type="text" id="r-license" placeholder="LIC-XXXXXXXX"/></div>
+      </div>
+      <!-- Admin fields -->
+      <div id="admin-fields" style="display:none">
+        <div class="form-group"><label>Department</label><input type="text" id="r-dept" placeholder="e.g. Agriculture Dept., Karnataka"/></div>
+        <div class="form-group"><label>Admin Code</label><input type="text" id="r-code" placeholder="Internal admin key"/></div>
+      </div>
+ 
+      <div class="form-group"><label>Password</label><input type="password" id="r-pass" placeholder="Min 8 characters"/></div>
+ 
+      <button class="btn btn-primary" style="width:100%;padding:13px;font-size:15px;margin-bottom:12px" onclick="doRegister()">Create Account →</button>
+ 
+      <div class="divider">or sign up with</div>
+      <div class="social-btns">
+        <div class="social-btn" onclick="googleLogin()"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" alt="Google"/> Continue with Google</div>
+      </div>
+ 
+      <div class="auth-toggle">Already have an account? <span onclick="showPage('login')">Login here</span></div>
+    </div>
+  </div>
+</div>
+ 
+<!-- DASHBOARD PAGE -->
+<div class="page" id="page-dashboard">
+  <div class="dash-layout">
+    <div class="sidebar">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="dash-avatar">R</div>
+        <div class="user-name" id="dash-name">Ramesh Kumar</div>
+        <div class="user-role-badge" id="dash-role-badge">Farmer</div>
+      </div>
+      <div class="sidebar-nav" id="sidebarNav"></div>
+    </div>
+    <div class="dash-main">
+ 
+      <!-- FARMER SECTIONS -->
+      <div class="dash-section active" id="sec-overview">
+        <div class="dash-greeting"><h2 id="dash-hello">Good morning, Ramesh 👋</h2><p>Here's what's happening on your farm today</p></div>
+        <div class="metrics">
+          <div class="metric-card"><div class="metric-label">Total Crops Listed</div><div class="metric-val">4</div><div class="metric-sub">Active listings</div></div>
+          <div class="metric-card"><div class="metric-label">This Week's Sales</div><div class="metric-val">₹18,400</div><div class="metric-sub">+12% vs last week</div></div>
+          <div class="metric-card"><div class="metric-label">Tools Rented Out</div><div class="metric-val">2</div><div class="metric-sub">₹800 earned</div></div>
+          <div class="metric-card"><div class="metric-label">Pending Orders</div><div class="metric-val">3</div><div class="metric-sub">Awaiting dispatch</div></div>
+        </div>
+        <div class="alert-box">⚠️ <div><strong>Weather Alert:</strong> Heavy rainfall expected in your district on 14 Jun. Consider harvesting Tomato crop early to avoid damage.</div></div>
+        <div class="card">
+          <div class="card-title">Recent Transactions</div>
+          <table>
+            <tr><th>Order ID</th><th>Date</th><th>Buyer</th><th>Crop</th><th>Qty</th><th>Amount</th><th>Status</th></tr>
+            <tr><td>JD-2014</td><td>10 Jun 2026</td><td>Sri Traders</td><td>Tomato</td><td>120 kg</td><td>₹3,600</td><td><span class="badge badge-green">Delivered</span></td></tr>
+            <tr><td>JD-2010</td><td>08 Jun 2026</td><td>Mahesh Agro</td><td>Onion</td><td>200 kg</td><td>₹6,800</td><td><span class="badge badge-green">Delivered</span></td></tr>
+            <tr><td>JD-2007</td><td>05 Jun 2026</td><td>Ravi Exports</td><td>Mango</td><td>80 kg</td><td>₹4,800</td><td><span class="badge badge-amber">Pending</span></td></tr>
+            <tr><td>JD-2001</td><td>02 Jun 2026</td><td>Village Co-op</td><td>Rice</td><td>500 kg</td><td>₹15,000</td><td><span class="badge badge-green">Delivered</span></td></tr>
+          </table>
+        </div>
+      </div>
+ 
+      <div class="dash-section" id="sec-weather">
+        <div class="dash-greeting"><h2>Weather Forecast 🌦️</h2><p>7-day forecast for your district</p></div>
+        <div class="alert-box">🌧️ <div><strong>Heavy rain advisory</strong> — 13 Jun to 15 Jun. Delay any soil tilling or fertilizer application during this period.</div></div>
+        <div class="weather-grid">
+          <div class="weather-card"><div class="day">TODAY</div><div class="temp">29°C</div><div class="cond">☀️ Clear</div></div>
+          <div class="weather-card"><div class="day">FRI 13</div><div class="temp">27°C</div><div class="cond">🌤️ Partly cloudy</div></div>
+          <div class="weather-card"><div class="day">SAT 14</div><div class="temp">24°C</div><div class="cond">🌧️ Heavy rain</div></div>
+          <div class="weather-card"><div class="day">SUN 15</div><div class="temp">23°C</div><div class="cond">🌧️ Showers</div></div>
+          <div class="weather-card"><div class="day">MON 16</div><div class="temp">26°C</div><div class="cond">🌤️ Overcast</div></div>
+          <div class="weather-card"><div class="day">TUE 17</div><div class="temp">28°C</div><div class="cond">☀️ Clear</div></div>
+          <div class="weather-card"><div class="day">WED 18</div><div class="temp">30°C</div><div class="cond">☀️ Sunny</div></div>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <div class="card-title">Farming Recommendations</div>
+          <table>
+            <tr><th>Activity</th><th>Recommended Action</th><th>Best Time</th></tr>
+            <tr><td>Irrigation</td><td>Skip — rain expected</td><td>After 16 Jun</td></tr>
+            <tr><td>Fertilizer</td><td>Delay application</td><td>After 17 Jun</td></tr>
+            <tr><td>Harvest (Tomato)</td><td>Harvest now before rain</td><td>Today or Tomorrow</td></tr>
+            <tr><td>Soil tilling</td><td>Postpone</td><td>After 17 Jun</td></tr>
+          </table>
+        </div>
+      </div>
+ 
+      <div class="dash-section" id="sec-pricing">
+        <div class="dash-greeting"><h2>Live Crop Pricing 📈</h2><p>Real-time market rates — updated every hour</p></div>
+        <div class="card">
+          <div class="card-title">Current Market Rates</div>
+          <div class="price-list">
+            <div class="price-row"><div><div class="price-name">🍅 Tomato</div><div style="font-size:12px;color:var(--muted)">Bangalore APMC</div></div><div><span class="price-val">₹28/kg</span><span class="price-change up">▲ 8%</span></div></div>
+            <div class="price-row"><div><div class="price-name">🧅 Onion</div><div style="font-size:12px;color:var(--muted)">Mysuru Market</div></div><div><span class="price-val">₹34/kg</span><span class="price-change up">▲ 4%</span></div></div>
+            <div class="price-row"><div><div class="price-name">🥕 Carrot</div><div style="font-size:12px;color:var(--muted)">Hubli Mandi</div></div><div><span class="price-val">₹22/kg</span><span class="price-change down">▼ 3%</span></div></div>
+            <div class="price-row"><div><div class="price-name">🍚 Rice (Sona)</div><div style="font-size:12px;color:var(--muted)">Tumkur APMC</div></div><div><span class="price-val">₹32/kg</span><span class="price-change up">▲ 2%</span></div></div>
+            <div class="price-row"><div><div class="price-name">🥜 Groundnut</div><div style="font-size:12px;color:var(--muted)">Raichur Mandi</div></div><div><span class="price-val">₹46/kg</span><span class="price-change down">▼ 1%</span></div></div>
+            <div class="price-row"><div><div class="price-name">🌽 Maize</div><div style="font-size:12px;color:var(--muted)">Davangere APMC</div></div><div><span class="price-val">₹18/kg</span><span class="price-change up">▲ 5%</span></div></div>
+            <div class="price-row"><div><div class="price-name">🥦 Beans</div><div style="font-size:12px;color:var(--muted)">Shivamogga</div></div><div><span class="price-val">₹54/kg</span><span class="price-change up">▲ 12%</span></div></div>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="dash-section" id="sec-products">
+        <div class="dash-greeting"><h2>My Products</h2><p>Manage your listed crops and stock</p></div>
+        <div class="card">
+          <div class="card-title">Add New Product</div>
+          <div class="add-form">
+            <div class="form-row">
+              <div class="form-group" style="margin:0"><label>Crop Name</label><input type="text" id="prod-name" placeholder="e.g. Tomato"/></div>
+              <div class="form-group" style="margin:0"><label>Available Qty (kg)</label><input type="number" id="prod-qty" placeholder="500"/></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group" style="margin:0"><label>Price per kg (₹)</label><input type="number" id="prod-price" placeholder="28"/></div>
+              <div class="form-group" style="margin:0"><label>Harvest Date</label><input type="date" id="prod-date"/></div>
+            </div>
+            <button class="btn btn-primary" style="align-self:flex-start;padding:10px 24px" onclick="addProduct()">Add product</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Current Value Board — Live product value</div>
+          <table id="product-table">
+            <tr><th>Crop</th><th>Qty (kg)</th><th>Price/kg</th><th>Total Value</th><th>Harvest Date</th><th>Status</th></tr>
+            <tr><td>Tomato</td><td>786</td><td>₹28</td><td>₹22,008</td><td>2026-06-08</td><td><span class="badge badge-green">Listed</span></td></tr>
+            <tr><td>Mango</td><td>320</td><td>₹60</td><td>₹19,200</td><td>2026-06-10</td><td><span class="badge badge-green">Listed</span></td></tr>
+            <tr><td>Onion</td><td>500</td><td>₹34</td><td>₹17,000</td><td>2026-06-05</td><td><span class="badge badge-amber">Pending</span></td></tr>
+          </table>
+        </div>
+      </div>
+ 
+      <div class="dash-section" id="sec-tools">
+        <div class="dash-greeting"><h2>Tool Rental 🔧</h2><p>Rent equipment or list your tools for rent</p></div>
+        <div class="card">
+          <div class="card-title">Available Tools Nearby</div>
+          <table>
+            <tr><th>Tool</th><th>Owner</th><th>District</th><th>Price/day</th><th>Available</th><th></th></tr>
+            <tr><td>🚜 Mini Tractor</td><td>Ramanna M.</td><td>Mysuru</td><td>₹1,200</td><td><span class="badge badge-green">Yes</span></td><td><button class="btn btn-primary" style="padding:5px 14px;font-size:12px">Rent</button></td></tr>
+            <tr><td>💧 Drip Irrigation Kit</td><td>Suresh K.</td><td>Tumkur</td><td>₹350</td><td><span class="badge badge-green">Yes</span></td><td><button class="btn btn-primary" style="padding:5px 14px;font-size:12px">Rent</button></td></tr>
+            <tr><td>🌱 Seed Drill</td><td>Patel Agro</td><td>Davangere</td><td>₹600</td><td><span class="badge badge-amber">Tomorrow</span></td><td><button class="btn btn-ghost" style="padding:5px 14px;font-size:12px">Book</button></td></tr>
+            <tr><td>🔨 Harvester (Small)</td><td>Lakshmi Farms</td><td>Hubli</td><td>₹2,000</td><td><span class="badge badge-green">Yes</span></td><td><button class="btn btn-primary" style="padding:5px 14px;font-size:12px">Rent</button></td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">List Your Tool for Rent</div>
+          <div class="add-form">
+            <div class="form-row">
+              <div class="form-group" style="margin:0"><label>Tool Name</label><input type="text" placeholder="e.g. Water Pump"/></div>
+              <div class="form-group" style="margin:0"><label>Daily Rent (₹)</label><input type="number" placeholder="400"/></div>
+            </div>
+            <div class="form-group" style="margin:0"><label>Description</label><input type="text" placeholder="Brief description of condition and capacity"/></div>
+            <button class="btn btn-primary" style="align-self:flex-start;padding:10px 24px">List Tool</button>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="dash-section" id="sec-schemes">
+        <div class="dash-greeting"><h2>Government Schemes 🏛️</h2><p>Active schemes available for Karnataka farmers</p></div>
+        <div class="scheme-card">
+          <h4>PM-KISAN Samman Nidhi</h4>
+          <p>₹6,000/year direct income support to all eligible farmer families in 3 equal installments.</p>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <span class="badge badge-green">Active</span>
+            <span class="badge badge-gray">All Farmers</span>
+          </div>
+          <button class="btn btn-outline apply-btn">Check Eligibility</button>
+        </div>
+        <div class="scheme-card">
+          <h4>Raitha Siri — Karnataka</h4>
+          <p>State government scheme offering ₹2,000 per season to farmers who cultivate notified crops.</p>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <span class="badge badge-green">Active</span>
+            <span class="badge badge-gray">Karnataka Only</span>
+          </div>
+          <button class="btn btn-outline apply-btn">Apply Now</button>
+        </div>
+        <div class="scheme-card">
+          <h4>ICAR Eco-Friendly Farming Support</h4>
+          <p>Collaboration with ICAR to provide certified eco-friendly seeds, fertilizers, and pesticides at subsidized rates.</p>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <span class="badge badge-amber">Registration Open</span>
+            <span class="badge badge-gray">All Farmers</span>
+          </div>
+          <button class="btn btn-outline apply-btn">Register</button>
+        </div>
+        <div class="scheme-card">
+          <h4>Pradhan Mantri Fasal Bima Yojana</h4>
+          <p>Crop insurance scheme covering natural calamities, pests, and diseases. Low premium for farmers.</p>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <span class="badge badge-green">Active</span>
+            <span class="badge badge-gray">Kharif 2026</span>
+          </div>
+          <button class="btn btn-outline apply-btn">Apply Now</button>
+        </div>
+      </div>
+ 
+      <!-- TRADER SECTIONS -->
+      <div class="dash-section" id="sec-market">
+        <div class="dash-greeting"><h2>Market Overview 🏪</h2><p>Browse farmer listings and place orders</p></div>
+        <div class="card">
+          <div class="card-title">Available Crop Listings</div>
+          <table>
+            <tr><th>Farmer</th><th>District</th><th>Crop</th><th>Qty (kg)</th><th>Price/kg</th><th>Harvest Date</th><th></th></tr>
+            <tr><td>Ramesh K.</td><td>Mysuru</td><td>Tomato</td><td>786</td><td>₹28</td><td>08 Jun</td><td><button class="btn btn-primary" style="padding:5px 14px;font-size:12px">Contact</button></td></tr>
+            <tr><td>Suresh P.</td><td>Tumkur</td><td>Onion</td><td>500</td><td>₹32</td><td>05 Jun</td><td><button class="btn btn-primary" style="padding:5px 14px;font-size:12px">Contact</button></td></tr>
+            <tr><td>Lakshmi Farms</td><td>Hubli</td><td>Mango</td><td>320</td><td>₹58</td><td>10 Jun</td><td><button class="btn btn-primary" style="padding:5px 14px;font-size:12px">Contact</button></td></tr>
+            <tr><td>Village Greens</td><td>Shivamogga</td><td>Beans</td><td>200</td><td>₹50</td><td>09 Jun</td><td><button class="btn btn-primary" style="padding:5px 14px;font-size:12px">Contact</button></td></tr>
+          </table>
+        </div>
+      </div>
+ 
+      <div class="dash-section" id="sec-orders">
+        <div class="dash-greeting"><h2>My Orders</h2><p>Purchase history and order tracking</p></div>
+        <div class="card">
+          <div class="card-title">Purchase History Table</div>
+          <table>
+            <tr><th>Order ID</th><th>Date</th><th>Farm Name</th><th>Product</th><th>Quantity</th><th>Amount</th><th>Status</th></tr>
+            <tr><td>JD-2014</td><td>10 Jun 2026</td><td>Ramesh Farm</td><td>Tomato</td><td>10 kg</td><td>₹280</td><td><span class="badge badge-green">Delivered</span></td></tr>
+            <tr><td>JD-2010</td><td>09 Jun 2026</td><td>Mahesh Agro</td><td>Onion</td><td>8 kg</td><td>₹272</td><td><span class="badge badge-green">Delivered</span></td></tr>
+            <tr><td>JD-2004</td><td>07 Jun 2026</td><td>Village Greens</td><td>Carrot</td><td>5 kg</td><td>₹110</td><td><span class="badge badge-amber">In Transit</span></td></tr>
+            <tr><td>JD-1997</td><td>05 Jun 2026</td><td>Sri Lakshmi Farms</td><td>Beans</td><td>6 kg</td><td>₹300</td><td><span class="badge badge-green">Delivered</span></td></tr>
+          </table>
+        </div>
+      </div>
+ 
+      <!-- ADMIN SECTIONS -->
+      <div class="dash-section" id="sec-admin-overview">
+        <div class="dash-greeting"><h2>Admin Dashboard 🛡️</h2><p>Platform-wide overview and management</p></div>
+        <div class="metrics">
+          <div class="metric-card"><div class="metric-label">Total Farmers</div><div class="metric-val">12,418</div><div class="metric-sub">+234 this month</div></div>
+          <div class="metric-card"><div class="metric-label">Total Traders</div><div class="metric-val">1,842</div><div class="metric-sub">+58 this month</div></div>
+          <div class="metric-card"><div class="metric-label">Transactions</div><div class="metric-val">₹2.3Cr</div><div class="metric-sub">This season</div></div>
+          <div class="metric-card"><div class="metric-label">Active Listings</div><div class="metric-val">3,204</div><div class="metric-sub">Across 38 districts</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Recent User Registrations</div>
+          <table>
+            <tr><th>Name</th><th>Role</th><th>District</th><th>Joined</th><th>Status</th></tr>
+            <tr><td>Priya Gowda</td><td>Farmer</td><td>Mysuru</td><td>12 Jun 2026</td><td><span class="badge badge-green">Verified</span></td></tr>
+            <tr><td>Sri Traders Pvt Ltd</td><td>Trader</td><td>Bangalore</td><td>11 Jun 2026</td><td><span class="badge badge-amber">Pending</span></td></tr>
+            <tr><td>Venkat Reddy</td><td>Farmer</td><td>Raichur</td><td>11 Jun 2026</td><td><span class="badge badge-green">Verified</span></td></tr>
+            <tr><td>Mahesh Agro</td><td>Trader</td><td>Hubli</td><td>10 Jun 2026</td><td><span class="badge badge-green">Verified</span></td></tr>
+          </table>
+        </div>
+      </div>
+ 
+      <div class="dash-section" id="sec-admin-users">
+        <div class="dash-greeting"><h2>User Management</h2><p>Manage and verify platform users</p></div>
+        <div class="card">
+          <table>
+            <tr><th>ID</th><th>Name</th><th>Role</th><th>Mobile</th><th>Status</th><th>Action</th></tr>
+            <tr><td>#1001</td><td>Ramesh Kumar</td><td>Farmer</td><td>98765 43210</td><td><span class="badge badge-green">Active</span></td><td><button class="btn btn-ghost" style="padding:4px 12px;font-size:12px">View</button></td></tr>
+            <tr><td>#1002</td><td>Sri Lakshmi Traders</td><td>Trader</td><td>98123 00000</td><td><span class="badge badge-amber">Review</span></td><td><button class="btn btn-primary" style="padding:4px 12px;font-size:12px">Approve</button></td></tr>
+            <tr><td>#1003</td><td>Venkat Reddy</td><td>Farmer</td><td>99001 12345</td><td><span class="badge badge-green">Active</span></td><td><button class="btn btn-ghost" style="padding:4px 12px;font-size:12px">View</button></td></tr>
+          </table>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+</div>
+ 
+<script>
+let currentRole = 'farmer';
+let loginRole = 'farmer';
+let loginMode = 'password';
+let otpSent = false;
+let currentUser = null;
+ 
+const farmerMenu = [
+  {id:'overview', icon:'🏠', label:'Overview'},
+  {id:'weather', icon:'🌦️', label:'Weather Alerts'},
+  {id:'pricing', icon:'📈', label:'Live Pricing'},
+  {id:'products', icon:'🌾', label:'My Products'},
+  {id:'tools', icon:'🔧', label:'Tool Rental'},
+  {id:'schemes', icon:'🏛️', label:'Govt. Schemes'},
+];
+const traderMenu = [
+  {id:'overview', icon:'🏠', label:'Overview'},
+  {id:'market', icon:'🏪', label:'Market Listings'},
+  {id:'pricing', icon:'📈', label:'Live Pricing'},
+  {id:'orders', icon:'📦', label:'My Orders'},
+];
+const adminMenu = [
+  {id:'admin-overview', icon:'🛡️', label:'Dashboard'},
+  {id:'admin-users', icon:'👥', label:'Users'},
+  {id:'pricing', icon:'📈', label:'Pricing Monitor'},
+  {id:'schemes', icon:'🏛️', label:'Schemes'},
+];
+ 
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+}
+ 
+function setLoginRole(role) {
+  loginRole = role;
+  ['farmer','trader','admin'].forEach(r => document.getElementById('lrole-' + r).classList.remove('active'));
+  document.getElementById('lrole-' + role).classList.add('active');
+}
+ 
+function setRegRole(role) {
+  currentRole = role;
+  ['farmer','trader','admin'].forEach(r => document.getElementById('rrole-' + r).classList.remove('active'));
+  document.getElementById('rrole-' + role).classList.add('active');
+  document.getElementById('farmer-fields').style.display = role === 'farmer' ? 'block' : 'none';
+  document.getElementById('trader-fields').style.display = role === 'trader' ? 'block' : 'none';
+  document.getElementById('admin-fields').style.display = role === 'admin' ? 'block' : 'none';
+}
+ 
+function setLoginMode(mode) {
+  loginMode = mode;
+  document.getElementById('tab-password').classList.toggle('active', mode === 'password');
+  document.getElementById('tab-otp').classList.toggle('active', mode === 'otp');
+  document.getElementById('login-password-form').style.display = mode === 'password' ? 'block' : 'none';
+  document.getElementById('login-otp-form').style.display = mode === 'otp' ? 'block' : 'none';
+}
+ 
+function sendOTP() {
+  const mob = document.getElementById('l-mobile').value.trim();
+  if (!mob || mob.length < 10) { alert('Please enter a valid mobile number'); return; }
+  document.getElementById('otp-input-wrap').style.display = 'block';
+  document.getElementById('otp-login-btn').style.display = 'block';
+  otpSent = true;
+  alert('OTP sent to ' + mob + ' (demo: use 123456)');
+}
+ 
+function doOTPLogin() {
+  const otp = document.getElementById('l-otp').value.trim();
+  if (otp !== '123456') { alert('Incorrect OTP. Demo OTP is 123456'); return; }
+  enterDashboard(loginRole, 'Farmer User');
+}
+ 
+function doLogin() {
+  const email = document.getElementById('l-email').value.trim();
+  const pass = document.getElementById('l-pass').value.trim();
+  if (!email || !pass) { alert('Please enter email/mobile and password'); return; }
+  const name = email.split('@')[0].replace(/\d/g, '') || 'User';
+  enterDashboard(loginRole, name.charAt(0).toUpperCase() + name.slice(1));
+}
+ 
+function doRegister() {
+  const fname = document.getElementById('r-fname').value.trim();
+  const lname = document.getElementById('r-lname').value.trim();
+  const email = document.getElementById('r-email').value.trim();
+  const mobile = document.getElementById('r-mobile').value.trim();
+  const pass = document.getElementById('r-pass').value.trim();
+  if (!fname || !email || !mobile || !pass) { alert('Please fill in all required fields'); return; }
+  if (pass.length < 8) { alert('Password must be at least 8 characters'); return; }
+  enterDashboard(currentRole, fname + ' ' + lname);
+}
+ 
+function googleLogin() {
+  const role = document.getElementById('page-login').classList.contains('active') ? loginRole : currentRole;
+  enterDashboard(role, 'Google User');
+}
+ 
+function enterDashboard(role, name) {
+  currentUser = { role, name };
+  document.getElementById('navLinks').style.display = 'none';
+  document.getElementById('navAuth').style.display = 'flex';
+  document.getElementById('navUserName').textContent = name;
+  document.getElementById('dash-avatar').textContent = name.charAt(0).toUpperCase();
+  document.getElementById('dash-name').textContent = name;
+  const roleLabels = { farmer: 'Farmer', trader: 'Trader', admin: 'Administrator' };
+  document.getElementById('dash-role-badge').textContent = roleLabels[role];
+  const hour = new Date().getHours();
+  const greet = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('dash-hello').textContent = greet + ', ' + name.split(' ')[0] + ' 👋';
+ 
+  const menuMap = { farmer: farmerMenu, trader: traderMenu, admin: adminMenu };
+  const menu = menuMap[role];
+  const nav = document.getElementById('sidebarNav');
+  nav.innerHTML = '';
+  menu.forEach((item, i) => {
+    const el = document.createElement('div');
+    el.className = 'sidebar-link' + (i === 0 ? ' active' : '');
+    el.innerHTML = `<span>${item.icon}</span>${item.label}`;
+    el.onclick = () => switchSection(item.id, el);
+    nav.appendChild(el);
+  });
+ 
+  document.querySelectorAll('.dash-section').forEach(s => s.classList.remove('active'));
+  const firstId = 'sec-' + menu[0].id;
+  const firstSec = document.getElementById(firstId);
+  if (firstSec) firstSec.classList.add('active');
+ 
+  showPage('dashboard');
+}
+ 
+function switchSection(id, el) {
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.dash-section').forEach(s => s.classList.remove('active'));
+  const sec = document.getElementById('sec-' + id);
+  if (sec) sec.classList.add('active');
+}
+ 
+function logout() {
+  currentUser = null;
+  document.getElementById('navLinks').style.display = 'flex';
+  document.getElementById('navAuth').style.display = 'none';
+  showPage('home');
+}
+ 
+function addProduct() {
+  const name = document.getElementById('prod-name').value.trim();
+  const qty = document.getElementById('prod-qty').value.trim();
+  const price = document.getElementById('prod-price').value.trim();
+  const date = document.getElementById('prod-date').value;
+  if (!name || !qty || !price) { alert('Please fill in crop name, quantity, and price'); return; }
+  const total = (parseInt(qty) * parseInt(price)).toLocaleString('en-IN');
+  const table = document.getElementById('product-table');
+  const row = table.insertRow(-1);
+  row.innerHTML = `<td>${name}</td><td>${qty}</td><td>₹${price}</td><td>₹${total}</td><td>${date || '—'}</td><td><span class="badge badge-green">Listed</span></td>`;
+  document.getElementById('prod-name').value = '';
+  document.getElementById('prod-qty').value = '';
+  document.getElementById('prod-price').value = '';
+  document.getElementById('prod-date').value = '';
+}
+</script>
+</body>
+</html>
